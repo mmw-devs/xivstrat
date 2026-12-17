@@ -67,3 +67,10 @@ npm run release -- --site site --content ../../content --out dist \
 - 图片尺寸稳定（2026-12-18）：内容包 `guide.css` 移除图片 `width: auto`，站点从 PNG/GIF/WebP 文件头读取原始宽高并写入 `<img width height>`，使懒加载图片加载前即占据正确空间；`.guide-figure` 宽度上限已对齐旧站 `max-w-90/100/120/150`（22.5/25/30/37.5rem），连续图片行按 D11 自动分组并单行不换行收缩。
 - 站点修复与复核：`scripts/check-generated.ts` 默认读取构建产物或 `XIVSTRAT_ENCYCLOPEDIA_DATA`/`ENCYCLOPEDIA_DATA`，`npm run check:generated` 通过（4 页面、45 素材）；`npm test` 41 个测试串行通过；`npm run typecheck` 0 错误；外链 13 个全部通过；预算检查 0 违规、2 个兜底 alt 提醒（构建 5,752.9 ms；首页 27,615 B/gzip 7,036 B；P1 80,473 B/gzip 16,390 B；P2 63,097 B/gzip 14,665 B；CSS 57,049 B/gzip 10,961 B；JS 386,400 B/gzip 129,764 B）。
 - 尚未完成：真实浏览器人工键盘 Tab 顺序、200% 缩放、对比度与 LCP 检查；M11S 25 个兜底 `alt` 与作者验收；CI 启用与部署目标。
+
+## SSOT 二次收尾（2026-12-18）
+
+- `xivstrat-site` 删除旧自研渲染器遗留的阅读设置重复实现（`reading-settings-schema.ts`、`client/reading-settings.ts` 及其导出/测试），页面设置沿用旧站 `StratSettings.vue` 与 `$stratSettings`，主题沿用 `theme` store 与 `Layout.astro` 内联初始化。
+- 站点目录：重构副本不再保存 `displayName`，显示名由内容包 `duty.short ?? duty.name` 派生；旧站外链条目保留 `displayName`。删除 `site/scope.json`，重构/旧站范围由条目 `kind` 唯一决定，目录校验同步移除范围双写检查。
+- 百科数据新鲜度：站点同步/生成检查会调用百科包 `scripts/build-data.ts --check` 并比较站点实际使用的百科文件与最新生成结果，过期数据阻断构建；新增对应测试。
+- 验证：站点 `npm test` 42 项通过、`npm run typecheck` 0 错误、`npm run build` 4 页面成功、`npm run check:generated` 通过（4 页面、45 素材）、外链 13 个通过、预算 0 违规 2 提醒（构建 6,350.6 ms）；页面视觉与交互不变。
