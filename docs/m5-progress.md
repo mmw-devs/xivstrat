@@ -74,3 +74,10 @@ npm run release -- --site site --content ../../content --out dist \
 - 站点目录：重构副本不再保存 `displayName`，显示名由内容包 `duty.short ?? duty.name` 派生；旧站外链条目保留 `displayName`。删除 `site/scope.json`，重构/旧站范围由条目 `kind` 唯一决定，目录校验同步移除范围双写检查。
 - 百科数据新鲜度：站点同步/生成检查会调用百科包 `scripts/build-data.ts --check` 并比较站点实际使用的百科文件与最新生成结果，过期数据阻断构建；新增对应测试。
 - 验证：站点 `npm test` 42 项通过、`npm run typecheck` 0 错误、`npm run build` 4 页面成功、`npm run check:generated` 通过（4 页面、45 素材）、外链 13 个通过、预算 0 违规 2 提醒（构建 6,350.6 ms）；页面视觉与交互不变。
+
+## 百科悬停锁定与维护说明（2026-12-18）
+
+- 站点提示模块 `xivstrat-site/src/modules/encyclopedia/client/encyclopedia-tooltip.ts` 已支持悬停锁定：悬停触发元素立即显示提示，持续 400 ms 后锁定（`data-pinned="true"`），之后鼠标可移入提示框；提示框内行内引用与相关词条带 `data-encyclopedia-ref`，可继续悬停展开子级提示。锁定后离开触发元素及全部子级提示 120 ms 后关闭，未锁定离开立即关闭。
+- 样式 `xivstrat-site/src/styles/guide-legacy.css` 调整提示框 pointer-events 与引用标记样式；`xivstrat-site/test/client.test.ts` 覆盖锁定、子级提示与销毁清理。
+- 维护百科：修改 `packages/encyclopedia/src/data/entries.ts`（手工词条/概念）或 `@xivstrat/game-assets`（事实与素材）后，在仓库根目录运行 `node packages/encyclopedia/scripts/check.ts`、`node packages/encyclopedia/scripts/build-data.ts` 生成 `packages/encyclopedia/dist/encyclopedia.json`（可选 `build-preview.ts` 生成浏览页）；站点构建会校验生成数据与源一致，不一致即阻断。`dist/` 与 `encyclopedia.html` 不入库，不手改。站点自动按词条标题/别名匹配攻略正文；重复词在 `xivstrat-site/src/modules/encyclopedia/enhancement-config.ts` 的 `termOverrides` 消歧，停用词用 `stopWords`，单字词用 `allowedShortTerms` 放行。
+- 验证：站点 typecheck 0 错误、42 个测试通过、构建 4 页面、`check:generated` 4 页面/45 素材通过、外链 13 个通过、预算 0 违规 2 个兜底 alt 提醒（构建 5,223.3 ms）。

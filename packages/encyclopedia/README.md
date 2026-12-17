@@ -9,7 +9,7 @@
 
 - **游戏素材目录**（`@xivstrat/game-assets`）保存游戏对象的事实和图标，保持精简；
 - **百科词条**（本包）保存解释性内容。一条词条可以关联目录里的一个素材，也可以是完全独立的概念；
-- **站点提示组件**负责把攻略正文里的词条引用渲染成悬停内容。该组件尚未实现，本包目前只提供数据和校验。
+- **站点提示组件**（`xivstrat-site`）负责把攻略正文里的词条识别并渲染成悬停内容，已实现；本包提供词条数据、编译与校验。
 
 ## 词条结构
 
@@ -31,7 +31,7 @@ type Paragraph = readonly InlineNode[]
 ```
 
 - `id` 是稳定标识。素材词条用「类别:标识」，例如 `buff:215520`；独立概念建议用 `concept:` 前缀，例如 `concept:damage-formula`。
-- `body` 是结构化的段落数组。正文里的其他词条只能通过 `type: 'ref'` 节点显式引用，不做“自动识别文本里的词并加提示”的处理，避免改词条标题或增加别名时悄悄改变攻略正文的悬停位置。
+- `body` 是结构化的段落数组，词条正文内部的其他词条通过 `type: 'ref'` 节点显式引用。攻略正文中词条标题/别名的自动识别由站点增强层完成，不改写词条正文的引用关系；站点侧可以用 `termOverrides` 处理重复词、`stopWords` 停用自动匹配。
 - `label` 是显示在正文里的文字；省略时由渲染方使用目标词条的标题。
 - 可以用 `src/helpers.ts` 导出的 `text`、`ref`、`paragraph` 手工构造正文。
 
@@ -53,7 +53,7 @@ type Paragraph = readonly InlineNode[]
 - `id` 与某条基础词条相同（例如 `buff:215520`）时，就是给那条词条补充内容：提供了 `title`、`aliases`、`body` 就覆盖对应字段；省略 `body` 时继续使用素材说明生成的正文；来源改为 `authored`。
 - `id` 不与素材词条对应时，就是一条独立词条，必须提供非空 `title`。
 - `asset` 可以省略：如果 `id` 正好是某条素材的词条标识（例如 `entity:061712`），会自动关联那条素材。独立概念也可以用 `asset` 主动关联一条素材。显式填写的素材必须存在，且不能与同名的素材词条指向不同素材。
-- `aliases` 会去掉空白和重复项，当前只作为词条的别名字段保留，不会自动参与正文匹配。
+- `aliases` 会去掉空白和重复项，并参与站点增强层的攻略正文自动匹配（标题优先于别名，重复词由站点配置消歧）。
 
 示例：
 
@@ -128,7 +128,7 @@ const entry = index.get('buff:215520')
 
 ## 解析正文引用与输出数据
 
-提示组件还没有实现，所以攻略正文目前不写词条引用；渲染器的数据入口先由本包提供：
+提示组件已实现；攻略正文不写词条引用标记，由站点增强层按标题/别名自动生成，内容作者不需要也不应该手写引用标记。渲染器的数据入口由本包提供：
 
 ```ts
 import { createEntryIndex, resolveBody, resolveParagraph } from '@xivstrat/encyclopedia'
@@ -142,7 +142,7 @@ const resolved = resolveParagraph(entry.body[0], index)
 - `resolveParagraph` / `resolveBody` 把 `InlineNode` 中的 `ref` 解析为目标词条对象，显示文字取节点 `label`，没有 `label` 时取目标词条 `title`。
 - `compileEntries` 已经对未解析引用和循环引用报错误；`resolveBody` 在目标缺失时返回 `undefined`，调用方不能假设一定能渲染出完整正文。
 - 需要给提示组件消费的数据由 `scripts/build-data.ts` 生成到 `dist/encyclopedia.json`，类型是 `CompiledEncyclopediaData`（`formatVersion: 1`，包含生成器标记和完整词条）。
-- 攻略正文如何使用词条标识、何时可以写引用、缺失词条如何降级，统一见 `docs/data-gaps-report.md` 和 `docs/content-package-manual.md`。在提示组件与引用格式落地前，攻略正文只写普通文字，不写引用标记。
+- 攻略正文如何使用词条标识、何时可以写引用、缺失词条如何降级，统一见 `docs/data-gaps-report.md`、`docs/content-package-manual.md` 与站点的 `docs/interaction-contract.md`。攻略正文只写普通文字，不写引用标记。
 
 ## 检查与测试
 
