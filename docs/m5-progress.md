@@ -54,7 +54,7 @@ npm run release -- --site site --content ../../content --out dist \
 1. 在 `xivstrat-site` 继续调整百科自动引用词表与停用词配置，按 M11S 实际阅读效果检查自动引用密度与误伤。
 2. 在 `xivstrat-site` 回归站点侧交互自动识别与阅读模块的实际页面效果，补齐样式与规则测试；时间轴仅接口/挂载点。
 3. 图片行容器 #83 已按 D11 关闭，连续 `figure` 的站点侧图片行/分组已实现；M11S 25 个兜底 alt 与 M4 验收/发布记录继续待作者/验收处理。
-4. 剩余人工项：真实浏览器中的键盘、缩放、对比度、LCP/CLS 检查，M4 作者验收与 25 个 `alt` 清零，CI 草案启用与部署目标确定。
+4. 剩余人工项：真实浏览器中的键盘 Tab 顺序、200% 缩放、对比度与 LCP 检查（自动 Chromium 视觉/交互回归与 CLS 测量已完成），M4 作者验收与 25 个 `alt` 清零，CI 草案启用与部署目标确定。
 
 ## 旧站技术栈迁移进展（2026-12-18）
 
@@ -63,4 +63,7 @@ npm run release -- --site site --content ../../content --out dist \
 - 迁移客户端：新增 `src/client/migrated.ts`，在 Astro 壳层加载，继续挂载百科悬停提示与内容交互自动识别模块（`interaction-data` 嵌入页面）；后续阶段/阅读设置交互由旧站 `StratAside`/`StratSettings` 接管。
 - 已收敛（提交 `8a66823`）：删除旧 `src/build.ts`/`render.ts`/`shell.ts` 与旧客户端入口；新增 `scripts/astro-build.ts`、`scripts/check-generated.ts`，构建/预算/发布/测试全部面向 Astro `dist/`；内容包 `guide.css` 与站点 `guide-legacy.css` 去除重复定义，tokens 与旧站视觉由内容包样式负责；站点目录改用 `site/scope.json`，`route` 与内容显示名校验加入；阶段标签统一读取内容节点标题，`docLink` 统一生成一次；41 个测试全部通过，真实 M11S 预算通过（0 违规，2 个兜底 alt 提醒）。
 - 图片样式与旧站组件清理（站点仓库提交 `d764b53`）：修复 `DutyStratLayout` 未向 `Layout` 转发 `head` 插槽导致内容包 `guide.css` 未注入的问题；`.guide-figure` 宽度上限对齐旧站 `max-w-90/100/120/150`（22.5/25/30/37.5rem），图片改为自适应宽度，连续图片行恢复旧站单行不换行收缩（`gap: 1rem`、子项 `min-width: 0`）；删除未使用的旧组件（ListDot/StratLink/ImgGrid/ImgRow/ImgWrapper/P/Quote）、旧模块样式副本、未用 SVG 及 React/pixi.js 依赖；修复 duty `introduction`/`preparation` 缺少 DOM id 导致 field-diagram 挂载失败（`PhaseContent.astro` 增加 `m11s-preparation` 等目标 id，集成测试校验所有交互声明目标存在）；站点测试 41 个通过（含内容样式注入、图片宽度与交互目标断言），预算 0 违规、2 条兜底 alt 提醒。
-- 尚未完成：真实浏览器视觉与交互回归；M11S 25 个兜底 `alt` 与作者验收；CI 启用与部署目标。
+- 自动浏览器回归与主题/设置修复（2026-12-18）：`Layout.astro` 增加本地 favicon 与首屏内联主题脚本（读取 `localStorage.theme`，默认深色）；`src/stores/theme.ts` 移除 View Transition，改为同步切换 `html.dark`；`DutyStratLayout.astro` 订阅 `$stratSettings`，恢复旧站简洁/标准、默认/解法/伤害/攻击与伤害格式行为。预览环境 headless Chromium（1440×1000、减弱动效）自动回归通过：P1 27 张图片（8 个不换行媒体行，CLS 0）、P2 18 张图片全部加载，图片尺寸与旧站一致；设置、主题、侧栏、百科悬停、场地示意图展开均正常，无控制台/页面/网络错误。
+- 图片尺寸稳定（2026-12-18）：内容包 `guide.css` 移除图片 `width: auto`，站点从 PNG/GIF/WebP 文件头读取原始宽高并写入 `<img width height>`，使懒加载图片加载前即占据正确空间；`.guide-figure` 宽度上限已对齐旧站 `max-w-90/100/120/150`（22.5/25/30/37.5rem），连续图片行按 D11 自动分组并单行不换行收缩。
+- 站点修复与复核：`scripts/check-generated.ts` 默认读取构建产物或 `XIVSTRAT_ENCYCLOPEDIA_DATA`/`ENCYCLOPEDIA_DATA`，`npm run check:generated` 通过（4 页面、45 素材）；`npm test` 41 个测试串行通过；`npm run typecheck` 0 错误；外链 13 个全部通过；预算检查 0 违规、2 个兜底 alt 提醒（构建 5,752.9 ms；首页 27,615 B/gzip 7,036 B；P1 80,473 B/gzip 16,390 B；P2 63,097 B/gzip 14,665 B；CSS 57,049 B/gzip 10,961 B；JS 386,400 B/gzip 129,764 B）。
+- 尚未完成：真实浏览器人工键盘 Tab 顺序、200% 缩放、对比度与 LCP 检查；M11S 25 个兜底 `alt` 与作者验收；CI 启用与部署目标。
