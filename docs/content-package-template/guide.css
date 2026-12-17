@@ -1,0 +1,8 @@
+/* 内容包样式模板：这里定义的类才能被正文 HTML 使用。 */
+.guide-link {
+  text-decoration: underline;
+}
+.guide-figure {
+  display: inline-block;
+  max-width: 100%;
+}

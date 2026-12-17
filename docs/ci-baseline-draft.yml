@@ -1,0 +1,46 @@
+# M0 基线 CI 草案（尚未启用，不是当前生效的工作流）。
+# 启用前需要：
+# 1. 配置仓库 secret `MMW_REVIEW_SYSTEM_TOKEN`，它可以只读访问 mmw-devs/mmw-review-system；
+# 2. 把本文件移到 .github/workflows/baseline.yml，或将内容合并进现有工作流；
+# 3. 确认 Node 24 与 npm 可用，并确认规范仓库的 package-lock.json 可在 CI 中安装依赖。
+# 本工作流做离线基线与图标地址在线可达性检查；旧站副本外链的发布前抽查仍按 M0 约定单独记录。
+name: M0-M2 baseline (draft)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Checkout pinned review system
+        uses: actions/checkout@v5
+        with:
+          repository: mmw-devs/mmw-review-system
+          ref: 2ac3031d72773b950d61586b6968e9274b86d5e7
+          path: mmw-review-system
+          persist-credentials: false
+          token: ${{ secrets.MMW_REVIEW_SYSTEM_TOKEN }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install review system validator dependencies
+        run: npm ci --prefix mmw-review-system
+
+      - name: Run M0-M2 baseline
+        env:
+          MMW_REVIEW_SYSTEM_DIR: ${{ github.workspace }}/mmw-review-system
+        run: node scripts/check-baseline.mjs --online

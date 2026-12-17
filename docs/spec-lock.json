@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "schemaVersion": "1.0.0",
+  "sourceRepository": "mmw-devs/mmw-review-system",
+  "sourceUrl": "https://github.com/mmw-devs/mmw-review-system",
+  "sourceBranchAtLock": "feat/content-json-format-validation",
+  "sourceCommit": "2ac3031d72773b950d61586b6968e9274b86d5e7",
+  "lockedAt": "2026-12-18",
+  "files": {
+    "docs/strategy-json-format.md": "933cb4bdf0bbdc44bd473bf6e4a7d7c4d74113592de4e860f8e3cbcd858c9914",
+    "docs/examples/strategy.v1.json": "94395bd0fd40d36bf6dbb0bd163ff465b31c97f945714fe8c9e32bee4ff08494",
+    "src/content/strategy-schema.ts": "0b4c20e5241a372592edb21dcd36ab66f2381b2cd52f06585f45381c4bee11ea",
+    "src/content/strategy-validation.ts": "9f1ec982c168cfda085d89b1d0d5134db84b10927fcf10d3c3c0d32db3368692",
+    "src/content/validate-html.ts": "ef01326361b22cf31cc09212dddb8bd8a675fa72449ccbae4886d13cb8defdb0",
+    "src/content/structural-id.ts": "ebfba130147a577c8097ee3d7e02960ada98f1161ae9cf91c3352a4575768564"
+  },
+  "validator": {
+    "entry": "src/content/strategy-validation.ts",
+    "export": "validateStrategyJsonText"
+  }
+}

@@ -1,3 +1,6 @@
+packages:
+  - 'packages/*'
+
 onlyBuiltDependencies:
   - '@ffmpeg-installer/linux-x64'
   - '@tailwindcss/oxide'

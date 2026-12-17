@@ -35,3 +35,12 @@ pnpm-debug.log*
 
 # datamining
 datamining/
+
+# generated previews and catalog pages (generated artifacts are not versioned)
+content/*/preview.html
+packages/game-assets/catalog.html
+packages/encyclopedia/encyclopedia.html
+packages/encyclopedia/dist/
+
+# 本地临时工作目录（如 xivstrat-site 克隆）
+.tmp/

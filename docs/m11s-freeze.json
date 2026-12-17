@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "dutyId": "m11s",
+  "frozenAt": "2026-12-18",
+  "description": "M11S 新格式页面的旧页面转换基线；冻结期内只允许经确认的阻断问题修复。",
+  "files": {
+    "src/pages/07/m11s/p1.astro": "9c6786601debb278b00f5a3191ed99cb18880194952296b825054dd89feddbf1",
+    "src/pages/07/m11s/p2.astro": "7ee50d5a18abac59813a92e476bb8d8aae4f990e6a7e64f9ed03c24e444824b6",
+    "src/data/duties/07/m11s.json": "d0509ac1cb678f5a34ff1171bf670c0d0dbed723d6c93cc8fcd162e62fa8fb95"
+  }
+}

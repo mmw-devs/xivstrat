@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "tokens": {
+    "colors": {},
+    "font_sizes": {}
+  },
+  "assets": {
+    "placeholder": {
+      "path": "assets/placeholder.png"
+    }
+  },
+  "nodes": {
+    "demo": {
+      "name": "示例副本",
+      "short": "DEMO",
+      "type": "raid",
+      "description": "内容包模板示例",
+      "title": "示例副本 攻略"
+    },
+    "demo-p1": {
+      "title": "P1"
+    },
+    "demo-p1-m01": {
+      "title": "示例机制"
+    },
+    "demo-p1-m01-desc01": {
+      "content": "<p>在这里写机制说明。</p><figure class=\"guide-figure\"><img data-asset=\"placeholder\" alt=\"示例图片的替代文字\" /></figure>"
+    },
+    "demo-p1-m01-g01": {},
+    "demo-p1-m01-g01-s01": {
+      "content": "<p>在这里写解法。</p>"
+    }
+  }
+}
