@@ -14,7 +14,8 @@
     "build:data": "node scripts/build-data.ts",
     "preview": "node scripts/build-preview.ts",
     "check:generated": "node scripts/build-data.ts --check && node scripts/build-preview.ts --check",
-    "test": "node scripts/check.ts && node --test test/*.test.ts"
+    "test": "node scripts/check.ts && node --test test/*.test.ts",
+    "editor": "node editor/server.ts"
   },
   "dependencies": {
     "@xivstrat/game-assets": "workspace:*"

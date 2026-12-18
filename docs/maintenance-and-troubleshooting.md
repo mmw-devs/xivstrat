@@ -44,7 +44,7 @@ npm run release -- --site site --content ../xivstrat/content --out dist \
 ## 3. 数据维护流程
 
 - **游戏素材目录**：改 `packages/game-assets/src/data/*.ts` 后运行 `node packages/game-assets/scripts/check.ts` 与 `node packages/game-assets/scripts/build-preview.ts --check`，并跑测试；`catalog.html` 是生成物（被忽略），不要手改。对外 API 说明见 `packages/game-assets/README.md`，缺口治理见 `docs/data-gaps-report.md`。
-- **百科词条**：改 `packages/encyclopedia/src/data/entries.ts` 或自动基础词条后运行 `node packages/encyclopedia/scripts/check.ts`、`node packages/encyclopedia/scripts/build-data.ts`（生成 `dist/encyclopedia.json`）、`node packages/encyclopedia/scripts/build-preview.ts`；生成物不入库，CI 通过 `--check` 确认可重建。引用解析 API 见 `packages/encyclopedia/README.md`。
+- **百科词条**：手工词条源是 `packages/encyclopedia/src/data/authored-entries.json`，可用本地图形化编辑器 `node packages/encyclopedia/editor/server.ts`（或 `pnpm encyclopedia:editor`，默认 `http://127.0.0.1:4310`）修改；也可直接编辑 JSON。改完或改自动基础词条后运行 `node packages/encyclopedia/scripts/check.ts`、`node packages/encyclopedia/scripts/build-data.ts`（生成 `dist/encyclopedia.json`）、`node packages/encyclopedia/scripts/build-preview.ts`；生成物不入库，CI 通过 `--check` 确认可重建。引用解析 API 与编辑器说明见 `packages/encyclopedia/README.md`。
 - **攻略内容包**：作者流程见 `docs/author-workflow.md`；结构调整和样式改动后先跑 `node scripts/check-content.ts content/m11s`，再跑基线。内容包中的 `guide.css` 不得出现颜色字面量，颜色用 tokens 变量或站点主题变量。
 - **规范锁定**：上游规范变更必须先在上游 issue/PR 完成并合并，之后才能更新 `docs/spec-lock.json` 与 `docs/m11s-freeze-changelog.md`；不要在本地绕过或修改上游规则。
 - **站点目录**：`xivstrat-site/site/groups.json` 管分组顺序，`site/duties/*.json` 管条目；本期范围固定为 1 个重构条目（M11S）+ 11 个旧站外链条目，`src/site.ts` 会强制校验；新增/改条目后运行站点测试。

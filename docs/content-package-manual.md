@@ -67,8 +67,8 @@ content/<dutyId>/
 - 图题放 `figcaption`，替代文字放 `img` 的 `alt`；两者不要互相替代。
 - 图片行不采用内容 JSON 的显式容器。按 D11（取代 D4 第 1 项），上游 issue #83 已关闭；M11S 和模板保持连续 `figure`，不写 `div.guide-media-row`；旧页面按行并排的分组由站点自动识别图片结构后生成站点侧展示，内容格式不增加字段。
 - 正文引用素材目录中的图标或状态信息时，使用统一的 `类别:标识` 约定（例如 `buff:215520`）；策略 JSON 内的图片引用仍使用内容包自己的 `data-asset="<素材标识>"`，不要写远程 URL。
-- 泛用概念的解释放到百科词条，不复制进内容包正文；内容包正文只写某个机制的攻略步骤。通用术语在没有提示组件时按普通文字写，不写仓库自创的引用标记，也不要把百科词条 ID 当作 HTML 属性或标签使用。
-- 提示组件和正文引用格式尚未落地；在此之前正文不写词条引用。格式落地后，引用词条必须使用显式标识（如 `concept:shared-damage`），目标不存在或形成循环时阻断构建，不能由渲染器自动猜词条或自动加提示。
+- 泛用概念的解释放到百科词条，不复制进内容包正文；内容包正文只写某个机制的攻略步骤。攻略正文仍然只写普通文字，不写仓库自创的引用标记，也不要把百科词条 ID 当作 HTML 属性或标签使用。
+- 站点构建会按百科词条的标题/别名自动识别并生成悬停提示（按 D10，引用标记不进入攻略 JSON）；词条正文内部的引用只使用百科自己的结构化 `ref` 节点。手工维护词条推荐用本地图形化编辑器（`node packages/encyclopedia/editor/server.ts`，默认 `http://127.0.0.1:4310`），详细说明见 `packages/encyclopedia/README.md`。
 - 素材目录的缺口处理规则（哪些允许降级显示、哪些必须阻断、未收录技能不猜 ID 等）见 `docs/data-gaps-report.md`。
 
 ## 5. 图片替代文字策略
@@ -94,6 +94,9 @@ node scripts/content-check.mjs
 
 # M11S 专用基线：先检查旧页面冻结与规范锁，再调用通用内容检查
 node scripts/check-m11s.mjs
+
+# 本地打开百科词条图形化编辑器（仅本机 127.0.0.1，写回 authored-entries.json）
+node packages/encyclopedia/editor/server.ts
 
 # 整套基线（素材目录、百科目录、M11S、全部生成物重建与一致性检查）
 node scripts/check-baseline.mjs

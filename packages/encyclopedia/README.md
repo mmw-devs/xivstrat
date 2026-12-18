@@ -48,7 +48,7 @@ type Paragraph = readonly InlineNode[]
 
 ## 手工词条与补充
 
-手工词条维护在 `src/data/entries.ts` 的 `authoredEntries` 数组里，类型是 `EntryDraft`：
+手工词条维护在 `src/data/authored-entries.json`，类型是 `EntryDraft` 数组；`src/data/entries.ts` 只负责读取和导出 `authoredEntries`。推荐使用下面的图形化编辑器，也可以直接编辑 JSON：
 
 - `id` 与某条基础词条相同（例如 `buff:215520`）时，就是给那条词条补充内容：提供了 `title`、`aliases`、`body` 就覆盖对应字段；省略 `body` 时继续使用素材说明生成的正文；来源改为 `authored`。
 - `id` 不与素材词条对应时，就是一条独立词条，必须提供非空 `title`。
@@ -84,12 +84,45 @@ export const authoredEntries = [
 
 ### 当前收录的真实词条
 
-`src/data/entries.ts` 目前有 22 条人工词条：
+`src/data/authored-entries.json` 目前有 22 条人工词条：
 
 - 3 条状态补充说明：`buff:215020`（受伤加重）、`buff:215053`（物理受伤加重）、`buff:215057`（魔法受伤加重）；
 - 19 条通用概念：受到的伤害、物理伤害、魔法伤害、减伤、无敌、一仇、死刑、点名、引导、分摊、踩塔（别名“塔”）、读条、狂暴、直线范围攻击、环形范围攻击（别名“月环”）、圆形范围攻击（别名“钢铁”）、分散、连线（别名“拉线”）、击飞（别名“击退”）。
 
-与素材目录自动生成的 92 条词条合计 114 条；当前素材目录中 4 条空名称素材没有词条（`role:boss`、`role:enemy_level1`、`entity:061712`、`entity:061707`）。素材目录的说明是事实唯一来源，自动词条的正文是从目录说明编译出的快照；手工词条只补充解释和关联，不另写一份素材事实。`docs/data-gaps-report.md` 记录缺口和降级/阻断规则。
+素材目录可生成 95 条基础词条，其中 3 条被手工补充覆盖；最终共 114 条词条（92 条素材来源 + 22 条人工来源）。当前素材目录中 4 条空名称素材没有词条（`role:boss`、`role:enemy_level1`、`entity:061712`、`entity:061707`）。素材目录的说明是事实唯一来源，自动词条的正文是从目录说明编译出的快照；手工词条只补充解释和关联，不另写一份素材事实。`docs/data-gaps-report.md` 记录缺口和降级/阻断规则。
+
+## 图形化编辑器
+
+手工词条的日常维护用本地图形化编辑器，不必直接改 TypeScript 或手写 JSON：
+
+```bash
+# 在仓库根目录运行（会绑定 127.0.0.1，仅本机可访问）
+node packages/encyclopedia/editor/server.ts
+# 或使用根脚本 / 包脚本
+pnpm encyclopedia:editor
+# 在 packages/encyclopedia 下也可运行：node editor/server.ts
+```
+
+默认地址是 `http://127.0.0.1:4310`，端口被占用时可设置 `ENCYCLOPEDIA_EDITOR_PORT`。
+
+编辑器提供：
+
+- 左侧按标题、ID、别名搜索与筛选（全部、手工、素材、问题）；
+- 素材目录生成的词条只读展示，可点击“添加手工内容”只补充别名、标题或正文；
+- 结构化的正文编辑：段落增删/排序、文字节点、词条引用节点（带目标搜索与可选显示文字）；
+- 编辑时实时调用 `compileEntries` 校验，并预览类似站点悬停提示卡的内容；
+- 保存时写回 `src/data/authored-entries.json`（原子写入）。若校验有错误会拒绝保存；删除被其他词条引用的词条也会被拒绝；
+- 新增独立概念词条（建议 ID 用 `concept:` 前缀）。
+
+编辑器只负责修改源数据；保存后仍要重新生成并校验数据：
+
+```bash
+node packages/encyclopedia/scripts/check.ts
+node packages/encyclopedia/scripts/build-data.ts
+node packages/encyclopedia/scripts/build-preview.ts   # 可选：生成浏览页
+```
+
+生成物 `dist/encyclopedia.json` 与 `encyclopedia.html` 不入库、不手改；新站构建/同步流程会用 `--check` 校验源数据与生成物一致。
 
 ## 编译与校验
 
@@ -164,7 +197,7 @@ node scripts/build-preview.ts
 # 校验既有浏览页与源数据重新生成的结果一致
 node scripts/build-preview.ts --check
 
-# 运行测试（会先执行检查）
+# 运行测试（会先执行检查；包含编辑器 API 测试）
 node --test test/*.test.ts
 ```
 

@@ -15,7 +15,8 @@
     "lint:unsafe": "biome check --write --unsafe",
     "format": "biome format --write",
     "clean": "pnpm dlx rimraf --glob \"**/*/node_modules\" node_modules pnpm-lock.yaml",
-    "reinstall": "pnpm clean && pnpm install"
+    "reinstall": "pnpm clean && pnpm install",
+    "encyclopedia:editor": "node packages/encyclopedia/editor/server.ts"
   },
   "dependencies": {
     "@astrojs/node": "10.0.4",
