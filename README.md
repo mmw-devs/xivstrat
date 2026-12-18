@@ -11,6 +11,11 @@
 
 ---
 
+
+## 📦 新站与内容数据
+
+新站（Astro 静态站点、攻略内容包、素材目录与百科数据包）已迁移到独立仓库 [mmw-devs/xivstrat-site](https://github.com/mmw-devs/xivstrat-site)。本仓库保留旧站页面源码；`content/` 与 `packages/` 不再在本仓库维护。
+
 ## 📖 关于项目
 
 XivStrat 是一个专为最终幻想 14 玩家打造的攻略站点，起始于 Patch 7.2。我们致力于提供详细、清晰、准确、易懂的游戏攻略，帮助玩家更好地享受艾欧泽亚的冒险。

@@ -9,14 +9,11 @@
     "preview": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "astro": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro",
     "lint": "biome check",
-    "check:m11s": "node scripts/check-m11s.mjs",
-    "check:baseline": "node scripts/check-baseline.mjs",
     "lint:fix": "biome check --write",
     "lint:unsafe": "biome check --write --unsafe",
     "format": "biome format --write",
     "clean": "pnpm dlx rimraf --glob \"**/*/node_modules\" node_modules pnpm-lock.yaml",
-    "reinstall": "pnpm clean && pnpm install",
-    "encyclopedia:editor": "node packages/encyclopedia/editor/server.ts"
+    "reinstall": "pnpm clean && pnpm install"
   },
   "dependencies": {
     "@astrojs/node": "10.0.4",
