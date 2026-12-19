@@ -12,9 +12,13 @@
 ---
 
 
-## 📦 新站与内容数据
+## 📦 新站与资料仓库
 
-新站（Astro 静态站点、攻略内容包、素材目录与百科数据包）已迁移到独立仓库 [mmw-devs/xivstrat-site](https://github.com/mmw-devs/xivstrat-site)。本仓库保留旧站页面源码；`content/` 与 `packages/` 不再在本仓库维护。
+新站（Astro 静态站点、攻略内容与站点目录）在独立仓库 [mmw-devs/xivstrat-site](https://github.com/mmw-devs/xivstrat-site)；新站使用的百科数据以固定版本快照保存在该仓库的 `encyclopedia/`。
+
+游戏素材目录与百科词条源码在资料仓库 [mmw-devs/xivstrat-reference](https://github.com/mmw-devs/xivstrat-reference)；修改素材、词条或发布新版本时请到该仓库。
+
+本仓库 `mmw-devs/xivstrat` 保留旧站页面源码；`content/` 与 `packages/` 不再在本仓库维护。
 
 ## 📖 关于项目
 
